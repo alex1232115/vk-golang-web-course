@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+)
 
 func main() {
 	// int - платформозависимый тип, 32/64
@@ -9,16 +12,20 @@ func main() {
 	// Автоматически выбранный int
 	var autoInt = -10
 
+	var smallInt int8 = math.MaxInt8
+	var mediumInt int16 = math.MaxInt16
+	var plusMediumInt int32 = math.MaxInt32
+
+	fmt.Println(smallInt, mediumInt, plusMediumInt)
+
 	// int8, int16, int32, int64
-	var bigInt int64 = 1<<32 - 1
+	var bigInt int64 = 1<<63 - 1
 
 	// Платформозависимый тип, 32/64
 	var unsignedInt uint = 123
 
 	// uint8, unit16, uint32, unit64
-	var unsignedBigInt uint64 = 1<<64 - 1
-	unsignedBigInt = 0x01fe
-	unsignedBigInt = 0b00001010101
+	var unsignedBigInt uint64 = 1<<63 - 1
 
 	fmt.Println(i, autoInt, bigInt, unsignedInt, unsignedBigInt)
 

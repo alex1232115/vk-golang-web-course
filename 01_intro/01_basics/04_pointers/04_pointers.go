@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 func main() {
 	a := 2
 	b := &a // Взятие адреса переменной a
@@ -15,4 +17,17 @@ func main() {
 
 	c = d   // Теперь переменная c указывает туда же, куда и переменная d
 	*c = 14 // с = 14 -> d = 14, a = 12
+
+	var g = new(int)
+	var pf *float64
+	fmt.Println(g, pf)
+
+	p := g
+	*p = 5
+	val := *p
+	*p = 7
+
+	l := &p
+
+	fmt.Println(*g, *p, a, val, l, *l, **l)
 }

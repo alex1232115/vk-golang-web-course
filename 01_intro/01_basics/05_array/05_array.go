@@ -19,6 +19,9 @@ func main() {
 	a3 := [...]int{1, 2, 3}
 	fmt.Println("a3", a3)
 
+	var a4 = a3
+	a4[2] = -5
+	fmt.Println(a4, "not equals", a3)
 	// Проверка при компиляции или при выполнении
 	// invalid array index 4 (out of bounds for 3-element array)
 	// a3[idx] = 12

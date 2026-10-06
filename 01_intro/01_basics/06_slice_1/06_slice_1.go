@@ -16,18 +16,26 @@ func main() {
 	println(buf0, buf1, buf2, buf3, buf4, buf5)
 
 	// Обращение к элементу слайса
-	someInt := buf2[0]
 
 	// Ошибка при выполнении
 	// panic: runtime error: index out of range
 	// someOtherInt := buf2[1]
 
-	fmt.Println(someInt)
+	fmt.Println(buf2[0])
 
 	// Добавление элементов
 	var buf []int            // len=0, cap=0
 	buf = append(buf, 9, 10) // len=2, cap=2
 	buf = append(buf, 12)    // len=3, cap=4
+	fmt.Println(buf)
+
+	buff := make([]int, 2, 5)
+	fmt.Println(buff)
+	buff2 := append(buff, 1, 2, 3)
+	newBuff := buff2[:]
+	newBuff[1] = 52
+	newBuff = append(newBuff, 777)
+	fmt.Println(buff, buff2, newBuff)
 
 	// Добавление другого слайса
 	otherBuf := make([]int, 3)     // [0,0,0]

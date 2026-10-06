@@ -3,10 +3,20 @@ package main
 import "fmt"
 
 func main() {
+
 	// Цикл без условия, while(true) OR for(;;;)
 	for {
 		fmt.Println("loop iteration")
 		break
+	}
+
+	var prints []func()
+	for i := 0; i < 5; i++ {
+		prints = append(prints, func() { println(i) })
+		i++
+	}
+	for _, p := range prints {
+		p()
 	}
 
 	// Цикл без условия, while(isRun)

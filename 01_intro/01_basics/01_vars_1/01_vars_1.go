@@ -2,6 +2,8 @@ package main
 
 import "fmt"
 
+var test = "str"
+
 func main() {
 	// Объявление переменной через var.
 	// Используется значение по умолчанию
@@ -45,6 +47,9 @@ func main() {
 	// короткое присваивание
 	// хотя-бы одна переменная должна быть новой!
 	weight, age := 12, 22
+
+	weight, age, height = age, weight, age
+	fmt.Println(test)
 
 	fmt.Println(weight, height, age)
 }

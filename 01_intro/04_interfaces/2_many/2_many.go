@@ -43,7 +43,7 @@ type ApplePay struct {
 	AppleID string
 }
 
-func (a *ApplePay) Pay(amount int) error {
+func (a ApplePay) Pay(amount int) error {
 	if a.Money < amount {
 		return fmt.Errorf("не хватает денег на аккаунте")
 	}
@@ -77,6 +77,6 @@ func main() {
 	myMoney = &Card{Balance: 100, Cardholder: "vasya"}
 	Buy(myMoney)
 
-	myMoney = &ApplePay{Money: 9}
+	myMoney = ApplePay{Money: 9}
 	Buy(myMoney)
 }

@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 func main() {
 	// Простое условие
@@ -33,11 +35,12 @@ func main() {
 	strVal := "name"
 	switch strVal {
 	case "name":
+		fmt.Println("mooo")
 		fallthrough
 	case "test", "lastName":
-		// some work
+		fmt.Println("Hello")
 	default:
-		// some work
+		fmt.Println("java")
 	}
 
 	// switch как замена многим ifelse
