@@ -36,6 +36,15 @@ func doWork(in int, wg *sync.WaitGroup) {
 	}
 }
 
+func doWork(in int, wg *sync.WaitGroup) {
+	defer wg.Done() // Уменьшаем счетчик на 1
+
+	for j := 0; j < iterationsNum; j++ {
+		fmt.Printf(formatWork(in, j))
+		time.Sleep(time.Millisecond) // Try to comment it
+	}
+}
+
 func formatWork(in, j int) string {
 	return fmt.Sprintln(strings.Repeat("  ", in), "█",
 		strings.Repeat("  ", goroutinesNum-in),
