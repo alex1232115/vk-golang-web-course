@@ -7,13 +7,15 @@ import (
 
 func main() {
 	result := make(chan string)
+
 	go func(out chan<- string) {
 		time.Sleep(1 * time.Second)
 		log.Println("async operation ready, return result")
 		out <- "success"
 	}(result)
 
-	log.Println("some userful work done")
+	time.Sleep(2 * time.Second)
+	log.Println("some useful work done")
 
 	opStatus := <-result
 	log.Println("main goroutine:", opStatus)
