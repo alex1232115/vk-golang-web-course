@@ -39,10 +39,11 @@ func (sl *MySlice) Count() int {
 }
 
 func main() {
-	// Вариант 1 - Создать объект с заданными вручную полями
-	// pers := &Person{1, "Vasily"}
 
-	// Вариант 2 - Создать пустой объект и задать поля через методы
+	var person = Person{1, "test"}
+	person.SetName("vasya")
+	fmt.Println(person)
+
 	pers := new(Person)
 	fmt.Printf("empty person: %#v\n", pers)
 	pers.SetName("Vasily Romanov")

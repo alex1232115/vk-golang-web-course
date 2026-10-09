@@ -31,7 +31,7 @@ type Payer interface {
 
 // --------------
 
-func Buy(in interface{}) {
+func Buy(in any) {
 	var p Payer
 	var ok bool
 	if p, ok = in.(Payer); !ok {

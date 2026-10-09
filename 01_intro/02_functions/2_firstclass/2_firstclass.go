@@ -36,4 +36,20 @@ func main() {
 	}
 	successLogger := prefixer("SUCCESS")
 	successLogger("expected behaviour")
+
+	var a = 33
+
+	f := func(val int) int {
+		fmt.Printf("a = %d \n", a)
+		val++
+		return val
+	}
+	f(a)
+	fmt.Println(a)
+
+	someAction(33, 33, func(a int, b int) int { return a + b })
+}
+
+func someAction(a, b int, action func(int, int) int) {
+	fmt.Println(action(a, b))
 }

@@ -26,16 +26,15 @@ func namedReturn() (out int) {
 }
 
 // Несколько результатов
-func multipleReturn(in int) (int, error) {
+func multipleReturn(in int) (int, error, string) {
 	if in > 2 {
-		return 0, fmt.Errorf("some error happend")
+		return 0, fmt.Errorf("some error happend"), ""
 	}
-	return in, nil
+	return in, nil, ""
 }
 
 // Несколько именованных результатов
 func multipleNamedReturn(ok bool) (rez int, err error) {
-	rez = 1
 	if ok {
 		err = fmt.Errorf("some error happend")
 		// Аналогично return rez, err
@@ -57,5 +56,6 @@ func sum(in ...int) (result int) {
 func main() {
 	nums := []int{1, 2, 3, 4}
 	fmt.Println(nums, sum(nums...))
-	return
+	rez, err := multipleNamedReturn(true)
+	fmt.Println(rez, err)
 }

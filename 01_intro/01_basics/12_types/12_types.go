@@ -1,13 +1,19 @@
 package main
 
+import (
+	"fmt"
+)
+
 // Объявление нового типа
 type UserID int
 
-// Объявление псевдонима (алиаса)
+// Temperature Объявление псевдонима (алиаса)
 type Temperature = float32
 
+type Leha = uint64
+
 func main() {
-	idx := 1
+	idx := 111111
 	var uid UserID = 42
 
 	// Даже если базовый тип одинаковый, разные типы несовместимы
@@ -26,5 +32,8 @@ func main() {
 
 	println(manTemperature, illManTemperature)
 	manTemperature = illManTemperature
-	println(manTemperature, illManTemperature)
+	fmt.Println(manTemperature, illManTemperature)
+
+	var lehich Leha = 1<<64 - 1
+	fmt.Println(lehich)
 }

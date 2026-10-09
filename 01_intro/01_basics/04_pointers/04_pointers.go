@@ -18,16 +18,23 @@ func main() {
 	c = d   // Теперь переменная c указывает туда же, куда и переменная d
 	*c = 14 // с = 14 -> d = 14, a = 12
 
+	var fl float32 = 25.5
+	var f *float32 = &fl
+	fmt.Println("float:", f)
+
 	var g = new(int)
 	var pf *float64
 	fmt.Println(g, pf)
 
-	p := g
+	var p *int = g
 	*p = 5
 	val := *p
 	*p = 7
 
 	l := &p
 
-	fmt.Println(*g, *p, a, val, l, *l, **l)
+	fmt.Println(g, *g)
+	fmt.Println(p, *p)
+	fmt.Println(l, *l, **l)
+	fmt.Println(val)
 }

@@ -24,6 +24,11 @@ func (p *Phone) Ring(number string) error {
 	return nil
 }
 
+func (p *Phone) Charging() error {
+	fmt.Println("Charging complete")
+	return nil
+}
+
 // --------------
 
 type Payer interface {
@@ -37,6 +42,7 @@ type Ringer interface {
 type NFCPhone interface {
 	Payer
 	Ringer
+	Charging() error
 }
 
 // --------------
