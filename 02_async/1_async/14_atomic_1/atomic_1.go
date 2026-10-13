@@ -10,8 +10,8 @@ var totalOperations int32 = 0
 var mu = &sync.Mutex{}
 
 func inc() {
-	//mu.Lock()
-	//defer mu.Unlock()
+	mu.Lock()
+	defer mu.Unlock()
 
 	// Не атомарная операция
 	totalOperations++

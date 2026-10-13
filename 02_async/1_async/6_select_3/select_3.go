@@ -29,7 +29,7 @@ func main() {
 			fmt.Println("send cancel")
 			cancelCh <- true
 			// Что если этот канал должен остановить множество генераторов?
-			// close(cancelCh)
+			close(cancelCh)
 		}
 	}
 }

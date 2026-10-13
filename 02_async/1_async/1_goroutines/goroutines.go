@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"runtime"
 	"strings"
 	"time"
 )
@@ -19,7 +20,7 @@ func doWork(th int) {
 }
 
 func main() {
-	//runtime.GOMAXPROCS(1)
+	runtime.GOMAXPROCS(15)
 	for i := 0; i < goroutinesNum; i++ {
 		go doWork(i)
 	}

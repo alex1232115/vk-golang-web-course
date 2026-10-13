@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"time"
 )
 
 func main() {
@@ -18,7 +19,12 @@ func main() {
 	// time.Sleep(1000 * time.Millisecond)
 
 	ch1 <- 42
-	//ch1 <- 100500
+	time.Sleep(1000 * time.Millisecond)
+
+	go func(in chan int) {
+		fmt.Println(<-ch1)
+	}(ch1)
+	ch1 <- 100500
 
 	fmt.Println("MAIN: after put to chan")
 	fmt.Scanln()

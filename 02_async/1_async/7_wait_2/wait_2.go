@@ -30,6 +30,7 @@ func main() {
 	}
 	time.Sleep(time.Millisecond)
 	wg.Wait() // Ожидаем, пока wg.Done() не приведёт счетчик к 0
+	fmt.Println("Work is done")
 }
 
 func formatWork(in, j int) string {

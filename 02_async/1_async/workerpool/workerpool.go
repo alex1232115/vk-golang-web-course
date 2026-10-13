@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"runtime"
 	"strings"
 	"time"
 )
@@ -18,7 +17,7 @@ func startWorker(workerNum int, in <-chan string) {
 }
 
 func main() {
-	runtime.GOMAXPROCS(0)
+	//runtime.GOMAXPROCS(0)
 	workerInput := make(chan string)
 	for i := 0; i < goroutinesNum; i++ {
 		go startWorker(i, workerInput)
