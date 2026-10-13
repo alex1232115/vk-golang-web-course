@@ -16,14 +16,14 @@ func longSQLQuery() chan bool {
 
 func main() {
 	// При 1 выполнится таймаут, при 3 - выполнится операция
-	timer := time.NewTimer(3 * time.Second)
+	timer := time.NewTimer(1 * time.Second)
 	select {
 	case <-timer.C:
 		fmt.Println("timer.C timeout happened")
 	case result := <-longSQLQuery():
 		// Освобождаем ресурс (но с Go 1.23 сборщик мусора сам умеет освобождать неиспользуемые таймеры)
 		if !timer.Stop() {
-			<-timer.C
+			fmt.Println(<-timer.C)
 		}
 		fmt.Println("operation result:", result)
 	}
