@@ -25,13 +25,13 @@ func main() {
 	admin.HandleFunc("/user", adminPage2)
 	admin.HandleFunc("/", adminPage)
 
-	adminHandler := http.StripPrefix(
-		"/"+adminPrefix,
-		admin,
-	)
+	//adminHandler := http.StripPrefix(
+	//	"/"+adminPrefix,
+	//	admin,
+	//)
 
 	mux := http.NewServeMux()
-	mux.Handle("/admin/", adminHandler)
+	mux.Handle("/admin/", http.StripPrefix("/admin", admin))
 	mux.HandleFunc("/", handler)
 
 	server := http.Server{

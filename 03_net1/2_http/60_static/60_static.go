@@ -1,11 +1,14 @@
 package main
 
 import (
+	"embed"
 	"fmt"
 	"net/http"
 )
 
 // http://localhost:8080/data/img/gopher.png
+
+var staticFiles embed.FS
 
 func handler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html")
@@ -19,11 +22,8 @@ func handler(w http.ResponseWriter, r *http.Request) {
 func main() {
 	http.HandleFunc("/", handler)
 
-	staticHandler := http.StripPrefix(
-		"/data/",
-		http.FileServer(http.Dir("./static")),
-	)
-	http.Handle("/data/", staticHandler)
+	fs := http.FileServerFS(staticFiles)
+	http.Handle("/data/", http.StripPrefix("/", fs))
 
 	fmt.Println("starting server at :8080")
 	http.ListenAndServe(":8080", nil)

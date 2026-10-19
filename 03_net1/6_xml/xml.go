@@ -63,6 +63,6 @@ func main() {
 	}
 	fmt.Println(users)
 
-	res, _ := xml.Marshal(users.List[0])
-	fmt.Println(string(res))
+	//res, _ := xml.Marshal(users.List[0])
+	//fmt.Println(string(res))
 }
