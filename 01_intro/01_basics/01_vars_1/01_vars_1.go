@@ -52,4 +52,8 @@ func main() {
 	fmt.Println(test)
 
 	fmt.Println(weight, height, age)
+
+	var a = 5
+	var b = 2
+	fmt.Println(a / b)
 }
