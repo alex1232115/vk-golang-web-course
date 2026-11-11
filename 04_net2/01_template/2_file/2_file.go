@@ -14,12 +14,12 @@ type User struct {
 }
 
 func main() {
-	tmpl := template.Must(template.ParseFiles("users.html"))
+	tmpl := template.Must(template.ParseFiles("04_net2/01_template/2_file/users.html"))
 
 	users := []User{
 		{1, "Anton", true},
 		// xss
-		{2, "<script>alert(document.cookie)</script>", false},
+		{2, "John", false},
 		{3, "Nikita", true},
 	}
 

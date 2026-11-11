@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"html/template"
 	"net/http"
+	"time"
 )
 
 type User struct {
@@ -19,9 +20,10 @@ func IsUserOdd(u *User) bool {
 func main() {
 	tmplFuncs := template.FuncMap{
 		"OddUser": IsUserOdd,
+		"Time":    time.Now,
 	}
 
-	tmpl, err := template.New("").Funcs(tmplFuncs).ParseFiles("func.html")
+	tmpl, err := template.New("").Funcs(tmplFuncs).ParseFiles("04_net2/01_template/3_func/func.html")
 	if err != nil {
 		panic(err)
 	}

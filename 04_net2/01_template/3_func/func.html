@@ -5,6 +5,7 @@
 		<b>{{.Name}}</b>,
 		{{if OddUser .}}
 			id {{ printf "\"%02d\"" .ID}} is odd
+			{{Time}}
 		{{end}}
 		<br />
 	{{end}}

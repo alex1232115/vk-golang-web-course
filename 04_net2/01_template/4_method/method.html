@@ -12,7 +12,7 @@
 	        color: white; /* Цвет текста */
 	    }
 	    b {
-	    	color: darkgoldenrod;
+	    	color: #de5b2c;
 	    }
     </style>
 </head>
@@ -20,8 +20,8 @@
 	<h1>Users</h1>
 	<p>
 	{{range .Users}}
-		<b>{{.Name}}</b>
-		{{.PrintActive false}}
+		<b>{{.ID}} {{.Name}}</b>
+		{{.PrintActive true}}
 		<br />
 	{{end}}
     </p>

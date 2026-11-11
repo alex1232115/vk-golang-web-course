@@ -28,7 +28,7 @@ func (u *User) PrintActive(uppercase bool) string {
 }
 
 func main() {
-	tmpl, err := template.New("").ParseFiles("method.html")
+	tmpl, err := template.New("").ParseFiles("04_net2/01_template/4_method/method.html")
 	if err != nil {
 		panic(err)
 	}

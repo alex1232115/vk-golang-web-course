@@ -7,10 +7,10 @@ import (
 	// "html/template"
 )
 
-type tplParams struct {
-	URL     string
-	Browser string
-}
+//type tplParams struct {
+//	URL     string
+//	Browser string
+//}
 
 type htmlParams struct {
 	Name string
@@ -22,27 +22,30 @@ Browser {{.Browser}}
 you at {{.URL}}
 `
 
-// const SOME_HTML = "<html><body>Hello, <b>{{.Name}}</b>!</body></html>"
+const SOME_HTML = "<html><body>Hello, <b>{{.Name}}</b>!</body></html>"
 
 var tmpl = template.New("123")
 
 func handle(w http.ResponseWriter, r *http.Request) {
-	params := tplParams{
-		URL:     r.URL.String(),
-		Browser: r.UserAgent(),
-	}
-
-	//hParams := htmlParams{
-	//	Name: "world",
+	//params := struct {
+	//	URL string
+	//	Browser string
+	//}{
+	//	URL:     r.URL.String(),
+	//	Browser: r.UserAgent(),
 	//}
 
-	tmpl.Execute(w, params)
-	// tmpl.Execute(w, hParams)
+	hParams := htmlParams{
+		Name: "<script>alert(document.cookie)</script>",
+	}
+
+	//tmpl.Execute(w, params)
+	tmpl.Execute(w, hParams)
 }
 
 func main() {
-	tmpl, _ = tmpl.Parse(EXAMPLE)
-	// tmpl, _ = tmpl.Parse(SOME_HTML)
+	//tmpl, _ = tmpl.Parse(EXAMPLE)
+	tmpl, _ = tmpl.Parse(SOME_HTML)
 
 	http.HandleFunc("/", handle)
 
