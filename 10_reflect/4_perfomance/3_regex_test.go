@@ -10,8 +10,10 @@ var browser = "Mozilla/5.0 (Windows NT 6.3; WOW64) AppleWebKit/537.36 (KHTML, li
 
 // regexp.MatchString компилирует регулярку каждый раз
 func BenchmarkRegExp(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		_, _ = regexp.MatchString("Android", browser)
+	for b.Loop() {
+		if _, err := regexp.MatchString("Android", browser); err != nil {
+			b.Fatal(err)
+		}
 	}
 }
 
@@ -19,14 +21,14 @@ var re = regexp.MustCompile("Android")
 
 // используем прекомпилированную регулярку
 func BenchmarkRegCompiled(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		re.MatchString(browser)
 	}
 }
 
 // просто ищем вхождение подстроки
 func BenchmarkStrContains(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		_ = strings.Contains(browser, "Android")
 	}
 }

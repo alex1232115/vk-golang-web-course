@@ -1,9 +1,9 @@
-// go build gen/codegen.go && ./codegen pack/unpack.go  pack/marshaller.go
 package main
 
 import "fmt"
 
-// lets generate code for this struct
+//go:generate go run ../gen $GOFILE unmarshaller.go
+
 // cgen: binpack
 type User struct {
 	ID       int
@@ -14,26 +14,27 @@ type User struct {
 
 type Avatar struct {
 	ID  int
-	Url string
+	URL string
 }
-
-var test = 42
 
 func main() {
 	/*
-		perl -E '$b = pack("L L/a* L", 1_123_456, "a.sulaev", 16);
-			print map { ord.", "  } split("", $b); '
+		// Little-endian uint32 ID, uint32 string length, string bytes, uint32 flags.
+		perl -E '$b = pack("L L/a* L", 1_123_456, "sulaev", 16);
+		print map { ord.", "  } split("", $b); '
 	*/
 	data := []byte{
-		128, 36, 17, 0,
+		128, 36, 17, 0, // id
 
-		8, 0, 0, 0,
-		97, 46, 115, 117, 108, 97, 101, 118,
+		6, 0, 0, 0, // login len
+		115, 117, 108, 97, 101, 118, // login string
 
-		16, 0, 0, 0,
+		16, 0, 0, 0, // flags
 	}
 
 	u := User{}
-	u.Unpack(data)
-	fmt.Printf("Unpacked user %#v", u)
+	if err := u.Unpack(data); err != nil {
+		panic(err)
+	}
+	fmt.Printf("Unpacked user %#v\n", u)
 }

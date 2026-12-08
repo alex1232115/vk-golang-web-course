@@ -2,10 +2,9 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
+	"log"
 	"net/http"
 	_ "net/http/pprof"
-	"runtime"
 	"time"
 )
 
@@ -17,23 +16,28 @@ type Post struct {
 	Time     time.Time
 }
 
-func handle(w http.ResponseWriter, req *http.Request) {
+func handle(w http.ResponseWriter, _ *http.Request) {
 	result := ""
 	for i := 0; i < 100; i++ {
 		currPost := &Post{ID: i, Text: "new post", Time: time.Now()}
-		jsonRaw, _ := json.Marshal(currPost)
+		jsonRaw, err := json.Marshal(currPost)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
 		result += string(jsonRaw)
 	}
 	time.Sleep(3 * time.Millisecond)
-	w.Write([]byte(result))
+	if _, err := w.Write([]byte(result)); err != nil {
+		log.Print(err)
+	}
 }
 
 func main() {
-	runtime.GOMAXPROCS(4)
 	http.HandleFunc("/", handle)
 
-	fmt.Println("starting server at :8080")
-	fmt.Println(http.ListenAndServe(":8080", nil))
+	log.Println("starting server at http://127.0.0.1:8080")
+	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))
 }
 
 /*

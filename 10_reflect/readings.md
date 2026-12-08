@@ -1,9 +1,9 @@
 Рефлексия и кодогенерация:
-* https://blog.golang.org/laws-of-reflection
+* https://go.dev/blog/laws-of-reflection
 * https://habrahabr.ru/post/269887/
-* https://golang.org/src/go/ast/example_test.go
+* https://pkg.go.dev/go/ast
 * https://github.com/golang/tools/blob/master/cmd/stringer/stringer.go
-* https://golang.org/pkg/reflect/
+* https://pkg.go.dev/reflect
 * http://blog.burntsushi.net/type-parametric-functions-golang/
 * https://habrahabr.ru/post/269887/
 * https://medium.com/kokster/go-reflection-creating-objects-from-types-part-i-primitive-types-6119e3737f5d
@@ -18,7 +18,7 @@
 * https://habrahabr.ru/company/mailru/blog/331784/ - статья про то как Почта@Mail.ru держит 3 миллиона вебсокет-соединений
 
 Материалы на английском:
-* https://blog.golang.org/profiling-go-programs
+* https://go.dev/blog/pprof
 * https://about.sourcegraph.com/go/an-introduction-to-go-tool-trace-rhys-hiltner/ - большая статья, посвященная go tool trace
 * https://www.goinggo.net/2017/05/language-mechanics-on-stacks-and-pointers.html
 * https://www.rzaluska.com/blog/important-go-interfaces/
@@ -26,7 +26,7 @@
 * https://segment.com/blog/allocation-efficiency-in-high-performance-go-services/
 * https://lwn.net/Articles/250967/ - не про го, но знать полезно
 * https://github.com/golang/go/wiki/Performance - много про то что можно вытащить из pprof-а
-* https://golang.org/doc/gdb
+* https://go.dev/doc/gdb
 * https://about.sourcegraph.com/go/advanced-testing-in-go/
 * https://about.sourcegraph.com/go/generating-better-machine-code-with-ssa/
 * https://about.sourcegraph.com/go/evolutionary-optimization-peter-bourgon/
@@ -43,7 +43,7 @@
 * https://bravenewgeek.com/so-you-wanna-go-fast/
 
 Тесты:
-* https://blog.golang.org/cover - расширенная информация о go test -cover
+* https://go.dev/blog/cover - расширенная информация о go test -cover
 
 Полезные инструменты:
 * https://mholt.github.io/json-to-go - позволяет по json сформировать структуру на go, в которую он может быть распакован

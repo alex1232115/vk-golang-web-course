@@ -14,26 +14,28 @@ type User struct {
 	Flags    int
 }
 
-func PrintReflect(u interface{}) error {
+func PrintReflect(u any) error {
 	val := reflect.ValueOf(u)
 
 	if val.Kind() == reflect.Ptr {
 		val = val.Elem()
 	}
+	if !val.IsValid() || val.Kind() != reflect.Struct {
+		return fmt.Errorf("expected a struct or non-nil pointer to struct, got %T", u)
+	}
 
 	fmt.Println(val.Type(), val.Kind())
 
-
-	fmt.Printf("%T have %d fields:\n", u, val.NumField())
+	fmt.Printf("%T has %d fields:\n", u, val.NumField())
 	for i := 0; i < val.NumField(); i++ {
-		valueField := val.Field(i)
-		typeField := val.Type().Field(i)
+		structField := val.Field(i)
+		fieldMetadata := val.Type().Field(i)
 
 		fmt.Printf("\tname=%v, type=%v, value=%v, tag=`%v`\n",
-			typeField.Name,
-			typeField.Type,
-			valueField,
-			typeField.Tag,
+			fieldMetadata.Name,
+			fieldMetadata.Type,
+			structField,
+			fieldMetadata.Tag,
 		)
 	}
 	return nil

@@ -60,7 +60,7 @@ var xmlData = []byte(`<?xml version="1.0" encoding="utf-8"?>
 func CountStruct() {
 	logins := make([]string, 0)
 	v := new(Users)
-	err := xml.Unmarshal(xmlData, &v)
+	err := xml.Unmarshal(xmlData, v)
 	if err != nil {
 		fmt.Printf("error: %v", err)
 		return
@@ -93,6 +93,7 @@ func CountDecoder() {
 			if tok.Name.Local == "login" {
 				if err := decoder.DecodeElement(&login, &tok); err != nil {
 					fmt.Println("error happend", err)
+					return
 				}
 				logins = append(logins, login)
 			}

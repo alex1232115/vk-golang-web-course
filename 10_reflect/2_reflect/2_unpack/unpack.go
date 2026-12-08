@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"fmt"
+	"io"
 	"reflect"
 )
 
@@ -18,39 +19,56 @@ type Unpacker interface {
 	Unpack([]byte) error
 }
 
-func UnpackReflect(u interface{}, data []byte) error {
+// UnpackReflect decodes uint32 integers and length-prefixed strings in field order.
+func UnpackReflect(u any, data []byte) error {
+	val := reflect.ValueOf(u)
+	if val.Kind() != reflect.Ptr || val.IsNil() {
+		return fmt.Errorf("expected a non-nil pointer, got %T", u)
+	}
 
 	if unp, ok := u.(Unpacker); ok {
 		return unp.Unpack(data)
 	}
 
+	val = val.Elem()
+	if val.Kind() != reflect.Struct {
+		return fmt.Errorf("expected a pointer to struct, got %T", u)
+	}
+
 	r := bytes.NewReader(data)
 
-	val := reflect.ValueOf(u).Elem()
-
 	for i := 0; i < val.NumField(); i++ {
-		valueField := val.Field(i)
-		typeField := val.Type().Field(i)
+		structField := val.Field(i)
+		fieldMetadata := val.Type().Field(i)
 
-		if typeField.Tag.Get("unpack") == "-" {
+		if fieldMetadata.Tag.Get("unpack") == "-" {
 			continue
 		}
+		if !structField.CanSet() {
+			return fmt.Errorf("field %s cannot be set", fieldMetadata.Name)
+		}
 
-		switch typeField.Type.Kind() {
+		switch fieldMetadata.Type.Kind() {
 		case reflect.Int:
 			var value uint32
-			binary.Read(r, binary.LittleEndian, &value)
-			valueField.Set(reflect.ValueOf(int(value)))
+			if err := binary.Read(r, binary.LittleEndian, &value); err != nil {
+				return fmt.Errorf("field %s: %w", fieldMetadata.Name, err)
+			}
+			structField.SetInt(int64(value))
 		case reflect.String:
 			var lenRaw uint32
-			binary.Read(r, binary.LittleEndian, &lenRaw)
+			if err := binary.Read(r, binary.LittleEndian, &lenRaw); err != nil {
+				return fmt.Errorf("field %s length: %w", fieldMetadata.Name, err)
+			}
 
 			dataRaw := make([]byte, lenRaw)
-			binary.Read(r, binary.LittleEndian, &dataRaw)
+			if _, err := io.ReadFull(r, dataRaw); err != nil {
+				return fmt.Errorf("field %s: %w", fieldMetadata.Name, err)
+			}
 
-			valueField.SetString(string(dataRaw))
+			structField.SetString(string(dataRaw))
 		default:
-			return fmt.Errorf("bad type: %v for field %v", typeField.Type.Kind(), typeField.Name)
+			return fmt.Errorf("bad type: %v for field %v", fieldMetadata.Type.Kind(), fieldMetadata.Name)
 		}
 	}
 
@@ -59,6 +77,7 @@ func UnpackReflect(u interface{}, data []byte) error {
 
 func main() {
 	/*
+		// Little-endian uint32 ID, uint32 string length, string bytes, uint32 flags.
 		perl -E '$b = pack("L L/a* L", 1_123_456, "sulaev", 16);
 		print map { ord.", "  } split("", $b); '
 	*/

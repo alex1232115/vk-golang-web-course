@@ -7,14 +7,12 @@ import (
 	"testing"
 )
 
-const iterNum2 = 100
-
 type PublicPage struct {
 	ID          int
 	Name        string
-	Url         string
+	URL         string
 	OwnerID     int
-	ImageUrl    string
+	ImageURL    string
 	Tags        []string
 	Description string
 	Rules       string
@@ -23,9 +21,9 @@ type PublicPage struct {
 var CoolGolangPublic = PublicPage{
 	ID:          1,
 	Name:        "CoolGolangPublic",
-	Url:         "http://example.com",
+	URL:         "https://example.com",
 	OwnerID:     100500,
-	ImageUrl:    "http://example.com/img.png",
+	ImageURL:    "https://example.com/img.png",
 	Tags:        []string{"programming", "go", "golang"},
 	Description: "Best page about golang programming",
 	Rules:       "",
@@ -41,13 +39,16 @@ func BenchmarkAllocNew(b *testing.B) {
 	b.RunParallel(func(pb *testing.PB) {
 		for pb.Next() {
 			data := bytes.NewBuffer(make([]byte, 0, 512))
-			_ = json.NewEncoder(data).Encode(Pages)
+			if err := json.NewEncoder(data).Encode(Pages); err != nil {
+				b.Error(err)
+				return
+			}
 		}
 	})
 }
 
 var dataPool = sync.Pool{
-	New: func() interface{} {
+	New: func() any {
 		return bytes.NewBuffer(make([]byte, 0, 512))
 	},
 }
@@ -56,7 +57,10 @@ func BenchmarkAllocPool(b *testing.B) {
 	b.RunParallel(func(pb *testing.PB) {
 		for pb.Next() {
 			data := dataPool.Get().(*bytes.Buffer)
-			_ = json.NewEncoder(data).Encode(Pages)
+			if err := json.NewEncoder(data).Encode(Pages); err != nil {
+				b.Error(err)
+				return
+			}
 			data.Reset()
 			dataPool.Put(data)
 		}

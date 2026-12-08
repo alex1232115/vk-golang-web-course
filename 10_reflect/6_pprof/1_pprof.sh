@@ -1,5 +1,8 @@
-curl http://127.0.0.1:8080/debug/pprof/heap -o mem_out.txt
-curl http://127.0.0.1:8080/debug/pprof/profile?seconds=5 -o cpu_out.txt
+#!/bin/sh
+set -eu
 
-go tool pprof -svg -alloc_objects pprof_1 mem_out.txt > mem_ao.svg
-go tool pprof -svg pprof_1 cpu_out.txt > cpu.svg
+curl -fsS 'http://127.0.0.1:8080/debug/pprof/heap' -o mem.out
+curl -fsS 'http://127.0.0.1:8080/debug/pprof/profile?seconds=5' -o cpu.out
+
+go tool pprof -svg -alloc_objects mem.out > mem.svg
+go tool pprof -svg cpu.out > cpu.svg

@@ -1,7 +1,7 @@
 package main
 
 import (
-	"fmt"
+	"log"
 	"net/http"
 	_ "net/http/pprof"
 	"time"
@@ -24,16 +24,18 @@ func getPost(out chan []Post) {
 	out <- posts
 }
 
-func handleLeak(w http.ResponseWriter, req *http.Request) {
+// handleLeak deliberately leaves a sender blocked to demonstrate goroutine profiles.
+func handleLeak(w http.ResponseWriter, _ *http.Request) {
 	res := make(chan []Post)
 	go getPost(res)
+	w.WriteHeader(http.StatusAccepted)
 }
 
 func main() {
 	http.HandleFunc("/", handleLeak)
 
-	fmt.Println("starting server at :8080")
-	http.ListenAndServe(":8080", nil)
+	log.Println("starting intentionally leaky server at http://127.0.0.1:8080")
+	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))
 }
 
 /*

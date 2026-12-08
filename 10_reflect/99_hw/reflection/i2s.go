@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-func i2s(data interface{}, out interface{}) error {
+func i2s(data, out any) error {
 	// TODO Код писать тут
 	return errors.New("not implemented yet")
 }

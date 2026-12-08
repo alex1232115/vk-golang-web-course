@@ -9,7 +9,7 @@ type User struct {
 	ID       int `json:"user_id,omitempty,string"`
 	Username string
 	Address  string `json:",omitempty"`
-	Comnpany string `json:"-"`
+	Company  string `json:"-"`
 }
 
 func main() {
@@ -17,8 +17,11 @@ func main() {
 		ID:       1,
 		Username: "rvasily",
 		Address:  "",
-		Comnpany: "Mail.Ru Group",
+		Company:  "Example Inc.",
 	}
-	result, _ := json.Marshal(u)
-	fmt.Printf("json string: %s\n", string(result))
+	result, err := json.Marshal(u)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Printf("json string: %s\n", result)
 }

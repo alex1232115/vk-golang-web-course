@@ -1,12 +1,12 @@
 package main
 
 import (
-	"bytes"
+	"strings"
 	"testing"
 )
 
 func BenchmarkStrConcatDummy(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		str := ""
 		for j := 0; j < 1000; j++ {
 			str += "123"
@@ -14,9 +14,10 @@ func BenchmarkStrConcatDummy(b *testing.B) {
 	}
 }
 
-func BenchmarkStrConcatBuffer(b *testing.B) {
-	for i := 0; i < b.N; i++ {
-		buff := bytes.NewBuffer(make([]byte, 3500))
+func BenchmarkStrConcatBuilder(b *testing.B) {
+	for b.Loop() {
+		var buff strings.Builder
+		buff.Grow(3000)
 		for j := 0; j < 1000; j++ {
 			buff.WriteString("123")
 		}

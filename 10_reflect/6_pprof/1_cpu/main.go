@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 	_ "net/http/pprof"
 	"time"
@@ -15,20 +16,22 @@ type Post struct {
 	Time     time.Time
 }
 
-func handle(w http.ResponseWriter, req *http.Request) {
+func handle(w http.ResponseWriter, _ *http.Request) {
 	s := ""
 	for i := 0; i < 1000; i++ {
 		p := &Post{ID: i, Text: "new post"}
 		s += fmt.Sprintf("%#v", p)
 	}
-	w.Write([]byte(s))
+	if _, err := w.Write([]byte(s)); err != nil {
+		log.Print(err)
+	}
 }
 
 func main() {
 	http.HandleFunc("/", handle)
 
-	fmt.Println("starting server at :8080")
-	fmt.Println(http.ListenAndServe(":8080", nil))
+	log.Println("starting server at http://127.0.0.1:8080")
+	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))
 }
 
 /*

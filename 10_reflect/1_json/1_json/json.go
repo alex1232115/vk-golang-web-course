@@ -11,14 +11,13 @@ type User struct {
 	phone    string
 }
 
-var jsonStr = `{"id": 42, "username": "rvasily", "phone": "123"}`
+const jsonStr = `{"id": 42, "username": "rvasily", "phone": "123"}`
 
 func main() {
 	data := []byte(jsonStr)
 
-	u := &User{}
-	err := json.Unmarshal(data, u)
-	if err != nil {
+	var u User
+	if err := json.Unmarshal(data, &u); err != nil {
 		panic(err)
 	}
 	fmt.Printf("struct:\n\t%#v\n\n", u)
@@ -28,5 +27,5 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	fmt.Printf("json string:\n\t%s\n", string(result))
+	fmt.Printf("json string:\n\t%s\n", result)
 }
