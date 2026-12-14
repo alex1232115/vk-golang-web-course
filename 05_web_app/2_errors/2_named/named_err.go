@@ -24,7 +24,7 @@ func main() {
 }
 
 func handler(w http.ResponseWriter, r *http.Request) {
-	err := getRemoteResource()
+	err := getRemoteResourceAndSomeWork()
 	if err != nil {
 		fmt.Printf("error happened: %+v\n", err)
 

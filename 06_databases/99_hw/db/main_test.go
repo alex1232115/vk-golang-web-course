@@ -86,6 +86,34 @@ func CleanupTestApis(db *sql.DB) {
 }
 
 func TestApis(t *testing.T) {
+	const (
+		responseKey            = "response"
+		errorKey               = "error"
+		itemsPath              = "/items"
+		recordsKey             = "records"
+		databaseSQLTitle       = "database/sql"
+		descriptionField       = "description"
+		authorLogin            = "rvasily"
+		recordKey              = "record"
+		crudTitle              = "db_crud"
+		createdItemPath        = "/items/3"
+		crudDescription        = "Написать программу db_crud"
+		firstUserPath          = "/users/1"
+		userIDField            = "user_id"
+		loginField             = "login"
+		userPassword           = "love"
+		emailField             = "email"
+		infoField              = "info"
+		updatedInfo            = "try update"
+		updatedMarker          = "now"
+		injectionLogin         = "qwerty'"
+		injectionPassword      = "love\""
+		titleField             = "title"
+		databaseSQLDescription = "Рассказать про базы данных"
+		updatedField           = "updated"
+		passwordField          = "password"
+		userEmail              = "rvasily@example.com"
+	)
 	db, err := sql.Open("mysql", DSN)
 	if err != nil {
 		panic(err)
@@ -112,7 +140,7 @@ func TestApis(t *testing.T) {
 		Case{
 			Path: "/", // список таблиц
 			Result: CR{
-				"response": CR{
+				responseKey: CR{
 					"tables": []string{"items", "users"},
 				},
 			},
@@ -121,57 +149,57 @@ func TestApis(t *testing.T) {
 			Path:   "/unknown_table",
 			Status: http.StatusNotFound,
 			Result: CR{
-				"error": "unknown table",
+				errorKey: "unknown table",
 			},
 		},
 		Case{
-			Path: "/items",
+			Path: itemsPath,
 			Result: CR{
-				"response": CR{
-					"records": []CR{
+				responseKey: CR{
+					recordsKey: []CR{
 						CR{
-							"id":          1,
-							"title":       "database/sql",
-							"description": "Рассказать про базы данных",
-							"updated":     "rvasily",
+							"id":             1,
+							titleField:       databaseSQLTitle,
+							descriptionField: databaseSQLDescription,
+							updatedField:     authorLogin,
 						},
 						CR{
-							"id":          2,
-							"title":       "memcache",
-							"description": "Рассказать про мемкеш с примером использования",
-							"updated":     nil,
+							"id":             2,
+							titleField:       "memcache",
+							descriptionField: "Рассказать про мемкеш с примером использования",
+							updatedField:     nil,
 						},
 					},
 				},
 			},
 		},
 		Case{
-			Path:  "/items",
+			Path:  itemsPath,
 			Query: "limit=1",
 			Result: CR{
-				"response": CR{
-					"records": []CR{
+				responseKey: CR{
+					recordsKey: []CR{
 						CR{
-							"id":          1,
-							"title":       "database/sql",
-							"description": "Рассказать про базы данных",
-							"updated":     "rvasily",
+							"id":             1,
+							titleField:       databaseSQLTitle,
+							descriptionField: databaseSQLDescription,
+							updatedField:     authorLogin,
 						},
 					},
 				},
 			},
 		},
 		Case{
-			Path:  "/items",
+			Path:  itemsPath,
 			Query: "limit=1&offset=1",
 			Result: CR{
-				"response": CR{
-					"records": []CR{
+				responseKey: CR{
+					recordsKey: []CR{
 						CR{
-							"id":          2,
-							"title":       "memcache",
-							"description": "Рассказать про мемкеш с примером использования",
-							"updated":     nil,
+							"id":             2,
+							titleField:       "memcache",
+							descriptionField: "Рассказать про мемкеш с примером использования",
+							updatedField:     nil,
 						},
 					},
 				},
@@ -180,12 +208,12 @@ func TestApis(t *testing.T) {
 		Case{
 			Path: "/items/1",
 			Result: CR{
-				"response": CR{
-					"record": CR{
-						"id":          1,
-						"title":       "database/sql",
-						"description": "Рассказать про базы данных",
-						"updated":     "rvasily",
+				responseKey: CR{
+					recordKey: CR{
+						"id":             1,
+						titleField:       databaseSQLTitle,
+						descriptionField: databaseSQLDescription,
+						updatedField:     authorLogin,
 					},
 				},
 			},
@@ -194,7 +222,7 @@ func TestApis(t *testing.T) {
 			Path:   "/items/100500",
 			Status: http.StatusNotFound,
 			Result: CR{
-				"error": "record not found",
+				errorKey: "record not found",
 			},
 		},
 
@@ -203,12 +231,12 @@ func TestApis(t *testing.T) {
 			Path:   "/items/",
 			Method: http.MethodPut,
 			Body: CR{
-				"id":          42, // auto increment primary key игнорируется при вставке
-				"title":       "db_crud",
-				"description": "",
+				"id":             42, // auto increment primary key игнорируется при вставке
+				titleField:       crudTitle,
+				descriptionField: "",
 			},
 			Result: CR{
-				"response": CR{
+				responseKey: CR{
 					"id": 3,
 				},
 			},
@@ -217,66 +245,39 @@ func TestApis(t *testing.T) {
 		// если много раз вызывать один и тот же тест - записи будут добавляться
 		// поэтому придётся сделать сброс базы каждый раз в PrepareTestData
 		Case{
-			Path: "/items/3",
+			Path: createdItemPath,
 			Result: CR{
-				"response": CR{
-					"record": CR{
-						"id":          3,
-						"title":       "db_crud",
-						"description": "",
-						"updated":     nil,
+				responseKey: CR{
+					recordKey: CR{
+						"id":             3,
+						titleField:       crudTitle,
+						descriptionField: "",
+						updatedField:     nil,
 					},
 				},
 			},
 		},
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Method: http.MethodPost,
 			Body: CR{
-				"description": "Написать программу db_crud",
+				descriptionField: crudDescription,
 			},
 			Result: CR{
-				"response": CR{
-					"updated": 1,
+				responseKey: CR{
+					updatedField: 1,
 				},
 			},
 		},
 		Case{
-			Path: "/items/3",
+			Path: createdItemPath,
 			Result: CR{
-				"response": CR{
-					"record": CR{
-						"id":          3,
-						"title":       "db_crud",
-						"description": "Написать программу db_crud",
-						"updated":     nil,
-					},
-				},
-			},
-		},
-
-		// обновление null-поля в таблице
-		Case{
-			Path:   "/items/3",
-			Method: http.MethodPost,
-			Body: CR{
-				"updated": "autotests",
-			},
-			Result: CR{
-				"response": CR{
-					"updated": 1,
-				},
-			},
-		},
-		Case{
-			Path: "/items/3",
-			Result: CR{
-				"response": CR{
-					"record": CR{
-						"id":          3,
-						"title":       "db_crud",
-						"description": "Написать программу db_crud",
-						"updated":     "autotests",
+				responseKey: CR{
+					recordKey: CR{
+						"id":             3,
+						titleField:       crudTitle,
+						descriptionField: crudDescription,
+						updatedField:     nil,
 					},
 				},
 			},
@@ -284,26 +285,53 @@ func TestApis(t *testing.T) {
 
 		// обновление null-поля в таблице
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Method: http.MethodPost,
 			Body: CR{
-				"updated": nil,
+				updatedField: "autotests",
 			},
 			Result: CR{
-				"response": CR{
-					"updated": 1,
+				responseKey: CR{
+					updatedField: 1,
 				},
 			},
 		},
 		Case{
-			Path: "/items/3",
+			Path: createdItemPath,
 			Result: CR{
-				"response": CR{
-					"record": CR{
-						"id":          3,
-						"title":       "db_crud",
-						"description": "Написать программу db_crud",
-						"updated":     nil,
+				responseKey: CR{
+					recordKey: CR{
+						"id":             3,
+						titleField:       crudTitle,
+						descriptionField: crudDescription,
+						updatedField:     "autotests",
+					},
+				},
+			},
+		},
+
+		// обновление null-поля в таблице
+		Case{
+			Path:   createdItemPath,
+			Method: http.MethodPost,
+			Body: CR{
+				updatedField: nil,
+			},
+			Result: CR{
+				responseKey: CR{
+					updatedField: 1,
+				},
+			},
+		},
+		Case{
+			Path: createdItemPath,
+			Result: CR{
+				responseKey: CR{
+					recordKey: CR{
+						"id":             3,
+						titleField:       crudTitle,
+						descriptionField: crudDescription,
+						updatedField:     nil,
 					},
 				},
 			},
@@ -311,133 +339,133 @@ func TestApis(t *testing.T) {
 
 		// ошибки
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Method: http.MethodPost,
 			Status: http.StatusBadRequest,
 			Body: CR{
 				"id": 4, // primary key нельзя обновлять у существующей записи
 			},
 			Result: CR{
-				"error": "field id have invalid type",
+				errorKey: "field id have invalid type",
 			},
 		},
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Method: http.MethodPost,
 			Status: http.StatusBadRequest,
 			Body: CR{
-				"title": 42,
+				titleField: 42,
 			},
 			Result: CR{
-				"error": "field title have invalid type",
+				errorKey: "field title have invalid type",
 			},
 		},
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Method: http.MethodPost,
 			Status: http.StatusBadRequest,
 			Body: CR{
-				"title": nil,
+				titleField: nil,
 			},
 			Result: CR{
-				"error": "field title have invalid type",
+				errorKey: "field title have invalid type",
 			},
 		},
 
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Method: http.MethodPost,
 			Status: http.StatusBadRequest,
 			Body: CR{
-				"updated": 42,
+				updatedField: 42,
 			},
 			Result: CR{
-				"error": "field updated have invalid type",
+				errorKey: "field updated have invalid type",
 			},
 		},
 
 		// удаление
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Method: http.MethodDelete,
 			Result: CR{
-				"response": CR{
+				responseKey: CR{
 					"deleted": 1,
 				},
 			},
 		},
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Method: http.MethodDelete,
 			Result: CR{
-				"response": CR{
+				responseKey: CR{
 					"deleted": 0,
 				},
 			},
 		},
 		Case{
-			Path:   "/items/3",
+			Path:   createdItemPath,
 			Status: http.StatusNotFound,
 			Result: CR{
-				"error": "record not found",
+				errorKey: "record not found",
 			},
 		},
 
 		// и немного по другой таблице
 		Case{
-			Path: "/users/1",
+			Path: firstUserPath,
 			Result: CR{
-				"response": CR{
-					"record": CR{
-						"user_id":  1,
-						"login":    "rvasily",
-						"password": "love",
-						"email":    "rvasily@example.com",
-						"info":     "none",
-						"updated":  nil,
+				responseKey: CR{
+					recordKey: CR{
+						userIDField:   1,
+						loginField:    authorLogin,
+						passwordField: userPassword,
+						emailField:    userEmail,
+						infoField:     "none",
+						updatedField:  nil,
 					},
 				},
 			},
 		},
 
 		Case{
-			Path:   "/users/1",
+			Path:   firstUserPath,
 			Method: http.MethodPost,
 			Body: CR{
-				"info":    "try update",
-				"updated": "now",
+				infoField:    updatedInfo,
+				updatedField: updatedMarker,
 			},
 			Result: CR{
-				"response": CR{
-					"updated": 1,
+				responseKey: CR{
+					updatedField: 1,
 				},
 			},
 		},
 		Case{
-			Path: "/users/1",
+			Path: firstUserPath,
 			Result: CR{
-				"response": CR{
-					"record": CR{
-						"user_id":  1,
-						"login":    "rvasily",
-						"password": "love",
-						"email":    "rvasily@example.com",
-						"info":     "try update",
-						"updated":  "now",
+				responseKey: CR{
+					recordKey: CR{
+						userIDField:   1,
+						loginField:    authorLogin,
+						passwordField: userPassword,
+						emailField:    userEmail,
+						infoField:     updatedInfo,
+						updatedField:  updatedMarker,
 					},
 				},
 			},
 		},
 		// ошибки
 		Case{
-			Path:   "/users/1",
+			Path:   firstUserPath,
 			Method: http.MethodPost,
 			Status: http.StatusBadRequest,
 			Body: CR{
-				"user_id": 1, // primary key нельзя обновлять у существующей записи
+				userIDField: 1, // primary key нельзя обновлять у существующей записи
 			},
 			Result: CR{
-				"error": "field user_id have invalid type",
+				errorKey: "field user_id have invalid type",
 			},
 		},
 		// не забываем про sql-инъекции
@@ -445,28 +473,28 @@ func TestApis(t *testing.T) {
 			Path:   "/users/",
 			Method: http.MethodPut,
 			Body: CR{
-				"user_id":    2,
-				"login":      "qwerty'",
-				"password":   "love\"",
-				"unkn_field": "love",
+				userIDField:   2,
+				loginField:    injectionLogin,
+				passwordField: injectionPassword,
+				"unkn_field":  userPassword,
 			},
 			Result: CR{
-				"response": CR{
-					"user_id": 2,
+				responseKey: CR{
+					userIDField: 2,
 				},
 			},
 		},
 		Case{
 			Path: "/users/2",
 			Result: CR{
-				"response": CR{
-					"record": CR{
-						"user_id":  2,
-						"login":    "qwerty'",
-						"password": "love\"",
-						"email":    "",
-						"info":     "",
-						"updated":  nil,
+				responseKey: CR{
+					recordKey: CR{
+						userIDField:   2,
+						loginField:    injectionLogin,
+						passwordField: injectionPassword,
+						emailField:    "",
+						infoField:     "",
+						updatedField:  nil,
 					},
 				},
 			},
@@ -477,23 +505,23 @@ func TestApis(t *testing.T) {
 			Path:  "/users",
 			Query: "limit=1'&offset=1\"",
 			Result: CR{
-				"response": CR{
-					"records": []CR{
+				responseKey: CR{
+					recordsKey: []CR{
 						CR{
-							"user_id":  1,
-							"login":    "rvasily",
-							"password": "love",
-							"email":    "rvasily@example.com",
-							"info":     "try update",
-							"updated":  "now",
+							userIDField:   1,
+							loginField:    authorLogin,
+							passwordField: userPassword,
+							emailField:    userEmail,
+							infoField:     updatedInfo,
+							updatedField:  updatedMarker,
 						},
 						CR{
-							"user_id":  2,
-							"login":    "qwerty'",
-							"password": "love\"",
-							"email":    "",
-							"info":     "",
-							"updated":  nil,
+							userIDField:   2,
+							loginField:    injectionLogin,
+							passwordField: injectionPassword,
+							emailField:    "",
+							infoField:     "",
+							updatedField:  nil,
 						},
 					},
 				},
