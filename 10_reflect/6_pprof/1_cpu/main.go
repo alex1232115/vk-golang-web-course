@@ -40,7 +40,9 @@ go build -o pprof_1 pprof_1.go && ./pprof_1
 ab -t 300 -n 1000000000 -c 10 http://127.0.0.1:8080/
 
 curl http://127.0.0.1:8080/debug/pprof/heap -o mem_out.txt
-curl http://127.0.0.1:8080/debug/pprof/profile?seconds=5 -o cpu_out.txt
+curl http://127.0.0.1:8080/debug/pprof/profile?seconds=5 -o cpu.pprof
+go tool pprof -top -cum cpu.pprof
+go tool pprof -list='main\.handle' cpu.pprof
 
 go tool pprof -http :9090 -inuse_space pprof_1 mem_out.txt
 go tool pprof -svg -inuse_objects pprof_1 mem_out.txt > mem_oo.svg
